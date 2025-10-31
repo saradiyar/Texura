@@ -162,7 +162,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         };
         const analysisPrompt = `
           Analyze the following transcript excerpt and classify its type, and domain.
-          Transcript: ${transcript["fullText"].substring(0, 1500)}
+          Transcript: ${transcript.fullText.substring(0, 1500)}
         `;
         //check if we have enough quota remaining before run the prompt
         checkInputQuota(session,analysisPrompt);
@@ -171,7 +171,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           });
       
         const classification = JSON.parse(analysisJSON);
-        console.log(classification)
         const refinePrompt = `You are an expert content writer.
 Given:
 - Transcript: ${transcript.fullText}
@@ -215,15 +214,11 @@ Output only the HTML document (no Markdown, no extra commentary).
         const paragraphBoundary = /(.*?(?:<\/p>|<\/h[1-6]>|<\/ul>|<\/ol>|<hr\s*\/?>))/gis;
 
         for await (const chunk of refinedText) {
-          console.log(chunk);
           textBuffer += chunk;
           let match = textBuffer.match(paragraphBoundary);
-          console.log(match);
-          console.log(textBuffer);
           while (match) {
             // The complete HTML element (e.g., "<p>Hello</p>")
             const completeElement = match[0]; // Use group 1 (the content)
-            console.log(completeElement);
             await chrome.runtime.sendMessage({
               action: "streamChunk",
               data: completeElement
