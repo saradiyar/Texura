@@ -1,6 +1,6 @@
 # **Texura \- Read What You Watch**
 
-*(This logo is hosted. You can also add your logo file to the repository and change the path, e.g., ./icons/logo-256.png)*
+<img src="./icons/logo.png" alt="Texura Logo" width="250"/>
 
 Texura is a Chrome extension, built for the **Google Chrome Built-in AI Challenge 2025**, that transforms video content into structured, readable text.
 
@@ -66,7 +66,7 @@ After relaunching, you must verify the model is downloaded.
 
 1. Clone this repository:  
    ```bash
-   git clone https://github.com/saradiyar/Texura.git
+   git clone https://github.com/saradiyar/texura.git
    ```
 2. Open Chrome and navigate to chrome://extensions/.  
 3. Enable **"Developer mode"** (using the toggle in the top-right corner).  
