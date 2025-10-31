@@ -42,11 +42,11 @@ Please follow these 3 steps precisely to enable the on-device AI model.
 
 You must enable the on-device model and the API.
 
-1. Open Chrome and navigate to chrome://flags.  
-2. Find **\#optimization-guide-on-device-model**  
+1. Open Chrome and navigate to `chrome://flags`.  
+2. Find `#optimization-guide-on-device-model` 
    * Set it to **Enabled BypassPerfRequirement**  
    * (This is the most important step and bypasses hardware checks.)  
-3. Find **\#prompt-api-for-gemini-nano**  
+3. Find `#prompt-api-for-gemini-nano` 
    * Set it to **Enabled**  
 4. Click the **"Relaunch"** button at the bottom of the page.
 
@@ -54,13 +54,13 @@ You must enable the on-device model and the API.
 
 After relaunching, you must verify the model is downloaded.
 
-1. Open a new tab and go to chrome://components.  
+1. Open a new tab and go to `chrome://components`.  
 2. Look for **"Optimization Guide On Device Model"**.  
 3. Click the **"Check for update"** button. The status should change to "Downloading" and then "Up-to-date" (This may take several minutes).  
 4. **Troubleshooting:** If the component is **not on the list**, open any webpage, press **F12** to open DevTools, go to the **Console**, and run:  
    await LanguageModel.availability()
 
-   This command will trigger the component to appear. Go back to chrome://components and repeat Step 3\.
+   This command will trigger the component to appear. Go back to `chrome://components` and repeat Step 3\.
 
 ### **Step 3: Install the Texura Extension**
 
@@ -68,7 +68,7 @@ After relaunching, you must verify the model is downloaded.
    ```bash
    git clone https://github.com/saradiyar/texura.git
    ```
-2. Open Chrome and navigate to chrome://extensions/.  
+2. Open Chrome and navigate to `chrome://extensions/`.  
 3. Enable **"Developer mode"** (using the toggle in the top-right corner).  
 4. Click **"Load unpacked"**.  
 5. Select the texura directory you just cloned.  
@@ -89,7 +89,7 @@ Texura uses a sophisticated, multi-step AI pipeline to process video content:
 2. **Create Session:** The service-worker.js creates a new LanguageModel.create() session.  
 3. **Classify:** A session.prompt() call is made with the first 1500 characters of the transcript and a responseConstraint (JSON Schema). This forces the AI to return a clean JSON object: {"vidType": "Tutorial", "vidDomain": "Software"}.  
 4. **Refine & Stream:** A final, powerful session.promptStreaming() call is made. This prompt receives the **classification** (Type/Domain) and the **full Transcript text**. It is instructed to *refine* this messy transcript text into a cohesive, professional HTML document, adopting the correct tone and format.  
-5. **Buffer & Render:** The service-worker.js buffers the incoming stream from the AI, breaking it at each HTML closing tag (e.g., \</p\>, \</li\>). It sends these complete elements one-by-one to the sidepanel.js, which uses insertAdjacentHTML to render them for a "live typing" effect.  
+5. **Buffer & Render:** The service-worker.js buffers the incoming stream from the AI, breaking it at each HTML closing tag (e.g., \</p\>, \</h1-6\>). It sends these complete elements one-by-one to the sidepanel.js, which uses insertAdjacentHTML to render them for a "live typing" effect.  
 6. **Cleanup:** The session.destroy() method is called to free up resources.
 
 ## **🔒 Privacy & Security**
